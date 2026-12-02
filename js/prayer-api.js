@@ -5,12 +5,25 @@
  */
 const PrayerApi = (() => {
     const METHOD = 20;      // Kemenag RI: Subuh -20°, Isya -18°
-    const IHTIYATH = 2;     // menit pengaman untuk Subuh, Dhuhur, Ashar, Maghrib, Isya
-    const TUNE = `${IHTIYATH},${IHTIYATH},0,${IHTIYATH},${IHTIYATH},${IHTIYATH},0,${IHTIYATH},0`;
+    const IHTIYATH = 2;     // menit pengaman: ditambahkan ke waktu salat, DIKURANGKAN dari Terbit
+    // Kemenag membulatkan ke ATAS (Terbit ke bawah); Aladhan membulatkan ke menit terdekat.
+    // true = tambah 1 menit agar hasil tidak pernah lebih awal dari pembulatan Kemenag.
+    const PEMBULATAN_KEMENAG = true;
+    const I = IHTIYATH + (PEMBULATAN_KEMENAG ? 1 : 0);
+    // Urutan tune: Imsak, Fajr, Sunrise, Dhuhr, Asr, Maghrib, Sunset, Isha, Midnight
+    const TUNE = `${I},${I},-${I},${I},${I},${I},0,${I},0`;
+    const TIMEZONE = 'Asia/Taipei';
+    const SCHOOL = 0;       // Ashar Syafi'i (bayangan = 1x)
     const ADJUSTMENT = 1;
 
+    // Zona waktu Taipei hanya untuk koordinat di Taiwan (termasuk Kinmen & Penghu).
+    // Lokasi GPS di luar Taiwan: zona waktu ditentukan Aladhan dari koordinat.
+    const inTaiwan = (lat, lng) => lat >= 21.5 && lat <= 26.5 && lng >= 118 && lng <= 122.5;
+
     const params = (lat, lng) =>
-        `latitude=${lat}&longitude=${lng}&method=${METHOD}&tune=${TUNE}&adjustment=${ADJUSTMENT}`;
+        `latitude=${lat}&longitude=${lng}&method=${METHOD}&tune=${TUNE}` +
+        (inTaiwan(lat, lng) ? `&timezonestring=${encodeURIComponent(TIMEZONE)}` : '') +
+        `&school=${SCHOOL}&adjustment=${ADJUSTMENT}`;
 
     async function fetchApi(url) {
         const res = await fetch(url);

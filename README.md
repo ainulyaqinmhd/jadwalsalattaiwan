@@ -30,9 +30,11 @@ Perhitungan jadwal salat merujuk pada standar otentik **Lembaga Falakiyah Pengur
 | **Metode Kalkulasi** | Method 20 (LF-PBNU) |
 | **Sudut Subuh** | -20° di bawah ufuk |
 | **Sudut Isya'** | -18° di bawah ufuk |
-| **Ikhtiyat (Kehati-hatian)** | 2 menit penambahan waktu |
+| **Ikhtiyat (Kehati-hatian)** | 2 menit (ditambahkan ke waktu salat, dikurangkan dari Terbit) |
+| **Pembulatan** | +1 menit agar tidak lebih awal dari pembulatan ke atas ala Kemenag |
+| **Zona Waktu** | Asia/Taipei (UTC+8) |
 | **Waktu Imsak** | 10 menit sebelum Subuh |
-| **Metode Ashar** | Jumhur Ulama (Hambali, Maliki, Syafi'i) |
+| **Metode Ashar** | Jumhur Ulama (Hambali, Maliki, Syafi'i) — `school=0` |
 
 ## 🔧 Teknologi & Arsitektur
 

@@ -100,8 +100,11 @@ function calculateCountdownAndHighlight(now) {
 }
 
 // --- Lokasi GPS ---
-function useCurrentLocation() {
-    if (navigator.geolocation) {
+// silent = true: dipakai saat halaman dibuka. Jika GPS ditolak/gagal, jangan tampilkan
+// peringatan; langsung pakai kota pilihan (default Taipei).
+function useCurrentLocation(silent = false) {
+    if (!navigator.geolocation) { if (silent) loadData(); return; }
+    {
         document.getElementById("loadingMessage").style.display = "flex";
         navigator.geolocation.getCurrentPosition((position) => {
             customLat = position.coords.latitude;
@@ -114,10 +117,20 @@ function useCurrentLocation() {
             citySelect.value = "auto";
             loadData();
         }, () => {
+            if (silent) { loadData(); return; }
             alert(translations.alert_gps[currentLang]);
             document.getElementById("loadingMessage").style.display = "none";
-        });
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 });
     }
+}
+
+// Saat halaman dibuka: GPS dulu. Jika izin GPS belum dijawab dalam 10 detik,
+// tampilkan jadwal kota default; bila GPS berhasil kemudian, jadwal beralih ke GPS.
+function initLocation() {
+    if (!navigator.geolocation) { loadData(); return; }
+    // lastLat masih null = belum ada jadwal yang dimuat (GPS belum dijawab)
+    setTimeout(() => { if (lastLat === null) loadData(); }, 10000);
+    useCurrentLocation(true);
 }
 
 // --- Helper umum ---
@@ -533,7 +546,7 @@ function renderCalendar() {
 }
 
 // --- Jalankan saat halaman dimuat ---
-window.onload = loadData;
+window.onload = initLocation;
 
 // --- Ekspor ke Excel ---
 function exportToExcel() {

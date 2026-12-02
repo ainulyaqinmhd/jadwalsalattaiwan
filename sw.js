@@ -4,7 +4,7 @@
  * - Library CDN (versi tetap): ambil dari cache dulu.
  * Naikkan CACHE_VERSION jika daftar PRECACHE berubah.
  */
-const CACHE_VERSION = 'jadwal-v7';
+const CACHE_VERSION = 'jadwal-v10';
 
 const PRECACHE = [
     './',
@@ -25,6 +25,12 @@ const PRECACHE = [
     'js/hisab-page.js',
     'js/hisab-viz.js',
     'images/icon.svg',
+    'images/favicon-32.png',
+    'images/favicon-16.png',
+    'images/apple-touch-icon.png',
+    'images/icon-192.png',
+    'images/icon-512.png',
+    'images/icon-maskable-512.png',
     'images/kabah_bg.png',
     'https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
